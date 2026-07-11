@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى زينب</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            background-color: #0b0b0b;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .phone-container {
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            background: linear-gradient(135deg, #fbc5d8 0%, #fbd7e4 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        #screen0 {
+            background-color: #0b0b0b;
+        }
+
+        .torch-btn {
+            background: none;
+            border: none;
+            font-size: 50px;
+            cursor: pointer;
+            animation: pulse 1.5s infinite;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            width: 80%;
+            max-width: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 3px solid #ff7fa7;
+        }
+
+        .card img {
+            width: 100%;
+            max-height: 250px;
+            border-radius: 15px;
+            object-fit: cover;
+        }
+
+        .btn-container {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 80%;
+        }
+
+        .btn {
+            background-color: #ff5288;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 4px 10px rgba(255, 82, 136, 0.3);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn-secondary {
+            background-color: #ff9ebb;
+        }
+
+        .msg-box {
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid #ff5288;
+            padding: 20px;
+            border-radius: 15px;
+            width: 80%;
+            font-size: 18px;
+            line-height: 1.6;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .big-heart {
+            font-size: 80px;
+            cursor: pointer;
+            margin-top: 20px;
+            animation: heartBeat 0.8s infinite alternate;
+            user-select: none;
+        }
+
+        .player-card {
+            background: rgba(255, 255, 255, 0.85);
+            border: 2px solid #ff5288;
+            padding: 25px;
+            border-radius: 25px;
+            width: 80%;
+            color: #333;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .player-title {
+            font-weight: bold;
+            color: #ff5288;
+            margin-bottom: 5px;
+            font-size: 18px;
+        }
+
+        .player-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-size: 24px;
+            margin-top: 15px;
+            color: #ff5288;
+        }
+
+        .player-controls span {
+            cursor: pointer;
+        }
+
+        .hearts-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: #ff5288;
+            font-size: 20px;
+            animation: floatUp 3s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes heartBeat {
+            from { transform: scale(1); }
+            to { transform: scale(1.15); }
+        }
+
+        @keyframes floatUp {
+            0% { bottom: -20px; opacity: 0; transform: translateX(0); }
+            50% { opacity: 0.7; }
+            100% { bottom: 100%; opacity: 0; transform: translateX(20px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-container">
+        <div class="hearts-bg" id="heartsBg"></div>
+
+        <!-- شاشة 0 -->
+        <div class="screen active" id="screen0">
+            <h3 style="margin-bottom: 20px;">أنتي زينب؟</h3>
+            <button class="torch-btn" onclick="nextScreen(1)">💡</button>
+        </div>
+
+        <!-- شاشة 1 -->
+        <div class="screen" id="screen1">
+            <div class="card">
+                <img src="assets/kitty1.jpg" alt="Hello Kitty">
+            </div>
+            <div class="btn-container">
+                <button class="btn btn-secondary">هلو زينب</button>
+                <button class="btn" onclick="nextScreen(2)">هلوو</button>
+            </div>
+        </div>
+
+        <!-- شاشة 2 -->
+        <div class="screen" id="screen2">
+            <div class="card">
+                <img src="assets/kitty2.jpg" alt="Hello Kitty Question">
+            </div>
+            <div class="btn-container">
+                <button class="btn btn-secondary">زينب عندي سؤال</button>
+                <button class="btn" onclick="nextScreen(3)">شنو هو؟</button>
+            </div>
+        </div>
+
+        <!-- شاشة 3 -->
+        <div class="screen" id="screen3">
+            <div class="card">
+                <img src="assets/kitty3.jpg" alt="Hello Kitty Shy">
+            </div>
+            <div class="btn-container">
+                <button class="btn btn-secondary">بس مستحية اسألك اياه 🙈</button>
+                <button class="btn" onclick="nextScreen(4)">اسأليني</button>
+            </div>
+        </div>
+
+        <!-- شاشة 4 -->
+        <div class="screen" id="screen4">
+            <div class="card">
+                <img src="assets/kitty4.jpg" alt="Hello Kitty Blush">
+            </div>
+            <div class="btn-container">
+                <button class="btn btn-secondary">تحبين هڤال لو لأ؟! 🫣</button>
+                <button class="btn" onclick="nextScreen(5)">ها؟ 🧐</button>
+            </div>
+        </div>
+
+        <!-- شاشة 5 -->
+        <div class="screen" id="screen5">
+            <div class="card">
+                <img src="assets/kitty5.jpg" alt="Hello Kitty Sad">
+            </div>
+            <div class="btn-container">
+                <button class="btn btn-secondary">شنو ها! 🤨 تحبين هڤال لو لأ</button>
+                <button class="btn" onclick="nextScreen(6)">مدري</button>
+            </div>
+        </div>
+
+        <!-- شاشة 6 -->
+        <div class="screen" id="screen6">
+            <div class="card">
+                <img src="assets/kitty6.jpg" alt="Hello Kitty Love">
+            </div>
+            <p style="color: #ff5288; font-weight: bold; margin-top: 15px; font-size: 18px;">اذا تحبين هڤال.. دوسي على القلب 😁</p>
+            <div class="big-heart" onclick="nextScreen(7)">💖</div>
+        </div>
+
+        <!-- شاشة 7 -->
+        <div class="screen" id="screen7">
+            <div class="card" style="margin-bottom: 15px;">
+                <img src="assets/profile.jpg" alt="زينب">
+            </div>
+            <div class="msg-box">
+                حبيبتي زينب اعشقج اليوم والف يوم احبجججج 🧸❤️‍🔥
+            </div>
+            <div class="btn-container" style="width: auto; margin-top: 20px;">
+                <button class="btn" onclick="nextScreen(8)" style="background-color: #333; border: 1px solid #ff5288;">اعشقك واحبك 🥺💕</button>
+            </div>
+        </div>
+
+        <!-- شاشة 8 -->
+        <div class="screen" id="screen8">
+            <div class="player-card">
+                <div class="player-title">أغنيتنا المفضلة 🎵</div>
+                <div style="font-size: 14px; color: #666;">تشغيل تلقائي للاغنية الحقيقية..</div>
+                <div class="player-controls">
+                    <span>⏮️</span>
+                    <span onclick="toggleAudio()">⏸️/▶️</span>
+                    <span>⏭️</span>
+                </div>
+            </div>
+            <button class="btn" onclick="restartProject()" style="margin-top: 40px; background-color: #666;">العودة للبداية 🤍</button>
+        </div>
+
+    </div>
+
+    <script>
+        const audio = new Audio('assets/music.mp3');
+        let heartInterval;
+
+        function nextScreen(screenNumber) {
+            const screens = document.querySelectorAll('.screen');
+            screens.forEach(screen => screen.classList.remove('active'));
+
+            const nextScreen = document.getElementById('screen' + screenNumber);
+            if(nextScreen) {
+                nextScreen.classList.add('active');
+            }
+
+            if(screenNumber === 6) {
+                startHearts();
+            }
+            
+            if(screenNumber === 7) {
+                audio.play().catch(error => console.log("تحتاج تفاعل لتشغيل الصوت:", error));
+            }
+
+            if(screenNumber === 8) {
+                stopHearts();
+            }
+        }
+
+        function restartProject() {
+            audio.pause();
+            audio.currentTime = 0;
+            nextScreen(0);
+        }
+
+        function toggleAudio() {
+            if (audio.paused) {
+                audio.play();
+            } else {
+                audio.pause();
+            }
+        }
+
+        function startHearts() {
+            if(heartInterval) return; 
+            const bg = document.getElementById('heartsBg');
+            heartInterval = setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.innerText = '❤️';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                bg.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 4000);
+            }, 400);
+        }
+
+        function stopHearts() {
+            clearInterval(heartInterval);
+            heartInterval = null;
+            const bg = document.getElementById('heartsBg');
+            if(bg) bg.innerHTML = '';
+        }
+    </script>
+</body>
+</html>
